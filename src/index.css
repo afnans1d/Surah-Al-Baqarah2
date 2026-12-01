@@ -1,0 +1,500 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@font-face {
+  font-family: "UthmanicHafs";
+  src:
+    url("/fonts/UthmanicHafs1Ver18.woff2") format("woff2"),
+    url("/fonts/UthmanicHafs1Ver18.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AmiriEditorial";
+  src: url("/fonts/Amiri-Regular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "AmiriEditorial";
+  src: url("/fonts/Amiri-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ArefRuqaaTitle";
+  src: url("/fonts/ArefRuqaa-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSans";
+  src: url("/fonts/thmanyah-sans-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSans";
+  src: url("/fonts/thmanyah-sans-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "ThmanyahSans";
+  src: url("/fonts/thmanyah-sans-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ==========================================================================
+   MASTER DESIGN SYSTEM TOKENS (Official Brand Palette + Apple HIG Semantics)
+   ========================================================================== */
+:root {
+  color-scheme: light;
+
+  /* Official Primary Brand Palette */
+  --brand-bubblegum: #FFA9DD;
+  --brand-bright-orange: #FEB700;
+  --brand-sunny-yellow: #FFE26F;
+  --brand-lime-green: #C4E02F;
+  --brand-blue-sky: #7CD5D9;
+  --brand-periwinkle: #99ADFF;
+  --brand-berry-daiquiri: #F54C91;
+  --brand-orange-dream: #FFA547;
+  --brand-lemon-rind: #F7DC00;
+  --brand-key-lime: #DCF151;
+  --brand-pacific-punch: #00BCD6;
+  --brand-grape-refresh: #B696E3;
+
+  /* Official Additional Brand Colors */
+  --brand-blush-rose: #F8B0BE;
+  --brand-coral-blossom: #EF8F83;
+  --brand-coral-flame: #F15942;
+  --brand-mint-mist: #CFE7CD;
+  --brand-sunflower: #FACA2A;
+  --brand-warm-parchment: #FCF0E5;
+  --brand-crimson: #EB0000;
+  --brand-petal-pink: #FFCECF;
+  --brand-ice-cyan: #96E3EF;
+  --brand-amber-tangerine: #FF990F;
+  --brand-aqua-whisper: #E0F7FB;
+  --brand-emerald-jade: #00AE7D;
+  --brand-honey-gold: #FFD15C;
+  --brand-rose-veil: #FFE9EC;
+
+  /* Active Semantic Theme Tokens (overridden dynamically per page) */
+  --color-brand-primary: var(--brand-bubblegum);
+  --color-brand-secondary: var(--brand-berry-daiquiri);
+  --color-brand-accent: var(--brand-berry-daiquiri);
+  --color-brand-on-fill: #3B0822;
+  --color-background: #F2F2F7;
+  --color-surface: rgba(255, 255, 255, 0.78);
+  --color-text-primary: #141416;
+  --color-text-secondary: rgba(28, 28, 30, 0.70);
+  --color-border: rgba(60, 60, 67, 0.11);
+  --color-success: #007A57;
+  --color-success-tint: rgba(207, 231, 205, 0.70);
+  --color-warning: #B45309;
+  --color-warning-tint: rgba(255, 209, 92, 0.36);
+  --color-danger: #C80000;
+  --color-danger-tint: rgba(255, 206, 207, 0.65);
+
+  /* Spacing & Radius Scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 9999px;
+
+  /* iOS 26 Liquid Glass Optical Material Tokens */
+  --ios-canvas: var(--color-background);
+  --apple-bar-bg:
+    radial-gradient(90% 120% at 50% 110%, rgba(255, 255, 255, 0.34) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.36) 0%, rgba(255, 255, 255, 0.16) 52%, rgba(255, 255, 255, 0.28) 100%);
+  --apple-bar-border: rgba(255, 255, 255, 0.78);
+  --apple-bar-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.48),
+    inset 1px 0 1.5px rgba(255, 255, 255, 0.42),
+    inset -1px 0 1.5px rgba(255, 255, 255, 0.38),
+    0 10px 28px -10px rgba(0, 0, 0, 0.12);
+
+  --apple-sheet-bg:
+    radial-gradient(95% 65% at 50% 100%, rgba(255, 255, 255, 0.38) 0%, transparent 72%),
+    linear-gradient(170deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.58) 55%, rgba(255, 255, 255, 0.70) 100%);
+  --apple-sheet-border: rgba(255, 255, 255, 0.82);
+  --apple-sheet-shadow:
+    inset 0 1.5px 1.5px rgba(255, 255, 255, 0.94),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.50),
+    0 22px 52px -14px rgba(0, 0, 0, 0.18);
+
+  --apple-tile-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.52) 0%, rgba(255, 255, 255, 0.32) 100%);
+  --apple-tile-border: rgba(255, 255, 255, 0.70);
+
+  --apple-pill-bg:
+    radial-gradient(85% 60% at 50% 100%, rgba(255, 255, 255, 0.42) 0%, transparent 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.14) 55%, rgba(255, 255, 255, 0.24) 100%);
+  --apple-pill-border: rgba(255, 255, 255, 0.78);
+  --apple-pill-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.92),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.50),
+    0 4px 14px -4px rgba(0, 0, 0, 0.10);
+
+  --apple-track-bg: rgba(255, 255, 255, 0.28);
+  --apple-segment-bg: rgba(255, 255, 255, 0.86);
+  --apple-segment-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 2px 6px rgba(0, 0, 0, 0.08);
+
+  --apple-divider: rgba(255, 255, 255, 0.42);
+  --apple-ease: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --color-background: #000000;
+  --color-surface: rgba(20, 22, 30, 0.68);
+  --color-text-primary: #F7F7FA;
+  --color-text-secondary: rgba(235, 235, 245, 0.74);
+  --color-border: rgba(255, 255, 255, 0.24);
+  --color-success: #5EE0B5;
+  --color-success-tint: rgba(0, 174, 125, 0.22);
+  --color-warning: #FFD15C;
+  --color-warning-tint: rgba(255, 153, 15, 0.22);
+  --color-danger: #FF8A8A;
+  --color-danger-tint: rgba(235, 0, 0, 0.20);
+
+  --ios-canvas: var(--color-background);
+  --apple-bar-bg:
+    radial-gradient(90% 120% at 50% 110%, rgba(255, 255, 255, 0.14) 0%, transparent 65%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(18, 20, 30, 0.38) 54%, rgba(255, 255, 255, 0.09) 100%);
+  --apple-bar-border: rgba(255, 255, 255, 0.36);
+  --apple-bar-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.18),
+    inset 1px 0 1.5px rgba(255, 255, 255, 0.22),
+    0 12px 32px -10px rgba(0, 0, 0, 0.56);
+
+  --apple-sheet-bg:
+    radial-gradient(95% 65% at 50% 100%, rgba(255, 255, 255, 0.10) 0%, transparent 72%),
+    linear-gradient(170deg, rgba(26, 28, 38, 0.76) 0%, rgba(16, 18, 26, 0.68) 55%, rgba(22, 24, 34, 0.74) 100%);
+  --apple-sheet-border: rgba(255, 255, 255, 0.34);
+  --apple-sheet-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.38),
+    inset 0 -1.5px 2px rgba(255, 255, 255, 0.14),
+    0 24px 58px -14px rgba(0, 0, 0, 0.72);
+
+  --apple-tile-bg:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.10) 0%, rgba(255, 255, 255, 0.05) 100%);
+  --apple-tile-border: rgba(255, 255, 255, 0.22);
+
+  --apple-pill-bg:
+    radial-gradient(85% 60% at 50% 100%, rgba(255, 255, 255, 0.16) 0%, transparent 70%),
+    linear-gradient(165deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.06) 55%, rgba(255, 255, 255, 0.11) 100%);
+  --apple-pill-border: rgba(255, 255, 255, 0.34);
+  --apple-pill-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.42),
+    inset 0 -1px 2px rgba(255, 255, 255, 0.16),
+    0 6px 16px -4px rgba(0, 0, 0, 0.42);
+
+  --apple-track-bg: rgba(255, 255, 255, 0.14);
+  --apple-segment-bg: rgba(255, 255, 255, 0.24);
+  --apple-segment-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.36);
+
+  --apple-divider: rgba(255, 255, 255, 0.18);
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background-color: var(--ios-canvas);
+  color: var(--color-text-primary);
+  direction: rtl;
+  font-family: "ThmanyahSans", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+  font-synthesis: none;
+}
+
+.font-uthmani {
+  font-family: "UthmanicHafs", "AmiriEditorial", serif;
+  font-feature-settings: "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
+  font-variant-ligatures: common-ligatures contextual;
+}
+
+.font-editorial {
+  font-family: "ThmanyahSans", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", sans-serif;
+}
+
+.font-ruqaa {
+  font-family: "ArefRuqaaTitle", "ThmanyahSans", serif;
+}
+
+.font-amiri {
+  font-family: "AmiriEditorial", "UthmanicHafs", serif;
+}
+
+/* Typographic Hierarchy Utilities */
+.type-title {
+  font-family: "ThmanyahSans", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.type-heading {
+  font-family: "ThmanyahSans", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.type-body {
+  font-family: "ThmanyahSans", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", sans-serif;
+  font-size: 0.9375rem;
+  font-weight: 400;
+  line-height: 1.85;
+}
+
+.type-label {
+  font-family: "ThmanyahSans", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.type-caption {
+  font-family: "ThmanyahSans", -apple-system, BlinkMacSystemFont, "SF Pro Arabic", sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* iOS 26 Liquid Glass Navigation & Legend Capsule */
+.ios-glass-bar {
+  background: var(--apple-bar-bg);
+  backdrop-filter: saturate(195%) blur(26px);
+  -webkit-backdrop-filter: saturate(195%) blur(26px);
+  border: 1px solid var(--apple-bar-border);
+  box-shadow: var(--apple-bar-shadow);
+}
+
+/* iOS 26 Liquid Glass Sheet / Inspector / Modal */
+.ios-sheet-surface {
+  background: var(--apple-sheet-bg);
+  backdrop-filter: saturate(200%) blur(34px);
+  -webkit-backdrop-filter: saturate(200%) blur(34px);
+  border: 1px solid var(--apple-sheet-border);
+  box-shadow: var(--apple-sheet-shadow);
+}
+
+/* iOS 26 Specular Optical Glass Pill & Circular Button */
+.ios-liquid-pill {
+  background: var(--apple-pill-bg);
+  backdrop-filter: saturate(195%) blur(20px);
+  -webkit-backdrop-filter: saturate(195%) blur(20px);
+  border: 1px solid var(--apple-pill-border);
+  box-shadow: var(--apple-pill-shadow);
+}
+
+/* iOS 26 Inset Grouped Glass Tile */
+.ios-liquid-tile {
+  background: var(--apple-tile-bg);
+  backdrop-filter: saturate(190%) blur(24px);
+  -webkit-backdrop-filter: saturate(190%) blur(24px);
+  border: 1px solid var(--apple-tile-border);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 10px -4px rgba(0, 0, 0, 0.06);
+}
+
+/* Apple UISegmentedControl Active Thumb */
+.ios-segment-active {
+  background: var(--apple-segment-bg);
+  box-shadow: var(--apple-segment-shadow);
+}
+
+/* Pure silky single-axis iOS native momentum scroll stream */
+.ios-scroll-container {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 128, 0.28) transparent;
+}
+
+.ios-scroll-container::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ios-scroll-container::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ios-scroll-container::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.26);
+  border-radius: 9999px;
+}
+
+.ios-page-fullbleed {
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.quran-page-inner {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .quran-page-inner {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
+}
+
+@media (min-width: 1024px) {
+  .quran-page-inner {
+    padding-left: max(2.75rem, env(safe-area-inset-left));
+    padding-right: max(2.75rem, env(safe-area-inset-right));
+  }
+}
+
+/* Mobile (< 640px): Centered Mushaf flow guarantees exact left/right symmetry on iOS Safari WebKit
+   without CoreText RTL justification overflow. Tablet/Desktop (640px+): Classic justified Mushaf. */
+.quran-mushaf-body {
+  text-align: center;
+  text-align-last: center;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 640px) {
+  .quran-mushaf-body {
+    text-align: justify;
+    text-align-last: start;
+  }
+  .quran-mushaf-body.quran-mushaf-final {
+    text-align-last: center;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Subtle inner scroll for Tafsir & Sheets */
+.apple-inner-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(120, 120, 128, 0.28) transparent;
+}
+
+.apple-inner-scroll::-webkit-scrollbar {
+  width: 5px;
+}
+
+.apple-inner-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.apple-inner-scroll::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 128, 0.28);
+  border-radius: 9999px;
+}
+
+/* Zero inline padding keeps RTL lines symmetrically aligned on WebKit/iOS */
+.verse-interactive {
+  padding-inline: 0;
+  padding-block: 0.02em;
+  border-radius: 10px;
+  transition:
+    background-color 180ms var(--apple-ease),
+    box-shadow 180ms var(--apple-ease);
+}
+
+.verse-interactive:hover {
+  background-color: rgba(120, 120, 128, 0.06);
+}
+
+.dark .verse-interactive:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.verse-pill-highlight {
+  background-color: var(--verse-hl-bg);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  box-shadow:
+    0 0 0 2px var(--verse-hl-bg),
+    0 0 0 3px var(--verse-hl-border),
+    0 4px 12px -2px var(--verse-hl-shadow);
+}
+
+.verse-interactive:focus-visible,
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 2px solid var(--color-brand-accent);
+  outline-offset: 2px;
+}
+
+.verse-interactive .ayah-rosette {
+  transition: transform 180ms var(--apple-ease);
+}
+
+.verse-interactive:hover .ayah-rosette {
+  transform: scale(1.06);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ios-scroll-container {
+    scroll-behavior: auto;
+  }
+  .verse-interactive,
+  .verse-interactive .ayah-rosette {
+    transition: none;
+  }
+}
