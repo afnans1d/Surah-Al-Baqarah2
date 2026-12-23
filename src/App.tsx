@@ -4,7 +4,6 @@ import {InstallGuideModal} from './components/InstallGuideModal';
 import {QuranPage} from './components/QuranPage';
 import {ReaderSettingsSheet} from './components/ReaderSettingsSheet';
 import {TopControlBar} from './components/TopControlBar';
-import {OfflineIndicator} from './components/ui/OfflineIndicator';
 import {Toast, ToastMessage, ToastTone} from './components/ui/Toast';
 import {VerseInspectorBar} from './components/VerseInspectorBar';
 import {
@@ -403,12 +402,6 @@ export default function App() {
           onToggleTheme={toggleTheme}
           onOpenSettings={() => setIsSettingsOpen(true)}
           onInstallClick={promptInstall}
-        />
-
-        <OfflineIndicator
-          isOnline={isOnline}
-          textColor={activePalette.barText}
-          accentColor={activePalette.selectionAccent}
         />
 
         <Toast toast={toast} />

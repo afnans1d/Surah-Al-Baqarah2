@@ -24,6 +24,19 @@ if (typeof window !== 'undefined') {
         onNeedRefresh() {
           void updateSW(true);
         },
+        onRegisteredSW(_swUrl, registration) {
+          if (!registration) return;
+          const checkForUpdate = () => {
+            if (!navigator.onLine) return;
+            void registration.update().catch(() => undefined);
+          };
+          window.addEventListener('online', checkForUpdate);
+          document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+              checkForUpdate();
+            }
+          });
+        },
         onRegisterError() {
           // Ignore SW registration issues in restricted WebViews / Private Mode
         },
