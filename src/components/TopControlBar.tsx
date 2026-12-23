@@ -10,7 +10,12 @@ import {
   X,
 } from 'lucide-react';
 import {AnimatePresence, motion} from 'motion/react';
-import {PAGE_THEMES, SURAH_TITLE, toArabicIndic} from '../data/baqarah';
+import {
+  PAGE_THEMES,
+  SURAH_TITLE,
+  toArabicIndic,
+  TOTAL_PAGES,
+} from '../data/baqarah';
 import {ThemeMode, VerseBookmark} from '../hooks/useReadingPreferences';
 import {
   TAJWEED_COLORS,
@@ -67,7 +72,7 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
     ? TAJWEED_LEGEND.find((item) => item.rule === selectedRule) ?? null
     : null;
 
-  const progressPct = Math.round((currentPage / 9) * 100);
+  const progressPct = Math.round((currentPage / TOTAL_PAGES) * 100);
 
   // Close Tajweed popover cleanly when clicking outside or pressing Escape
   useEffect(() => {
@@ -150,7 +155,7 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
             <button
               type="button"
               onClick={onOpenSettings}
-              aria-label={`الصفحة ${toArabicIndic(currentPage)} من ${toArabicIndic(9)} — فتح فهرس الصفحات`}
+              aria-label={`الصفحة ${toArabicIndic(currentPage)} من ${toArabicIndic(TOTAL_PAGES)} — فتح فهرس الصفحات`}
               style={{color: pagePalette.barText}}
               className="md:hidden ios-liquid-pill h-8 px-2.5 rounded-full inline-flex items-center gap-1.5 text-[11.5px] font-editorial font-bold tabular-nums active:scale-95 transition-transform cursor-pointer whitespace-nowrap shrink-0"
             >
@@ -161,11 +166,11 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
                 }}
               />
               <span>
-                {toArabicIndic(currentPage)} / {toArabicIndic(9)}
+                {toArabicIndic(currentPage)} / {toArabicIndic(TOTAL_PAGES)}
               </span>
             </button>
 
-            {/* Tablet & Desktop (md+): 9-Color Scrubber + Dua */}
+            {/* Tablet & Desktop (md+): 6-Color Scrubber + Dua */}
             <div className="hidden md:flex items-center gap-1 shrink-0">
               <button
                 type="button"
@@ -182,9 +187,9 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
               <div
                 className="ios-liquid-pill flex items-center gap-0.5 px-1.5 h-8 rounded-full shrink-0"
                 role="tablist"
-                aria-label="الصفحات التسع"
+                aria-label="الصفحات الست"
               >
-                {Array.from({length: 9}, (_, idx) => {
+                {Array.from({length: TOTAL_PAGES}, (_, idx) => {
                   const pageNum = idx + 1;
                   const isActive = pageNum === currentPage;
                   const dotColor = (PAGE_THEMES[pageNum] ?? PAGE_THEMES[1])[theme]
@@ -218,13 +223,13 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
                 style={{color: pagePalette.barMutedText}}
                 aria-live="polite"
               >
-                {toArabicIndic(currentPage)} / {toArabicIndic(9)}
+                {toArabicIndic(currentPage)} / {toArabicIndic(TOTAL_PAGES)}
               </span>
 
               <button
                 type="button"
                 onClick={onNextPage}
-                disabled={currentPage >= 9}
+                disabled={currentPage >= TOTAL_PAGES}
                 title="الصفحة التالية"
                 aria-label="الصفحة التالية"
                 style={{color: pagePalette.barMutedText}}
@@ -237,7 +242,7 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
                 type="button"
                 onClick={onGoToDua}
                 style={
-                  currentPage === 9
+                  currentPage === TOTAL_PAGES
                     ? {
                         backgroundColor: pagePalette.selectionBg,
                         color: pagePalette.selectionText,

@@ -282,7 +282,7 @@ export const ReaderSettingsSheet: React.FC<ReaderSettingsSheetProps> = ({
                 />
               </div>
 
-              {/* Section 3: 9-Page Index & Quick Verse Jump */}
+              {/* Section 3: 6-Page Index & Quick Verse Jump */}
               <div className="ios-liquid-tile rounded-[20px] overflow-hidden p-3.5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-editorial text-[13px] font-bold">

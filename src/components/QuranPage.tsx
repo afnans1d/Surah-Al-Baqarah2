@@ -7,6 +7,7 @@ import {
   PAGE_THEMES,
   SURAH_UTHMANI_TITLE,
   toArabicIndic,
+  TOTAL_PAGES,
 } from '../data/baqarah';
 import {ThemeMode} from '../hooks/useReadingPreferences';
 import {analyzeVerseTajweed, TAJWEED_COLORS} from '../utils/tajweed';
@@ -60,7 +61,7 @@ export const QuranPage: React.FC<QuranPageProps> = React.memo(
     const palette = PAGE_THEMES[pageData.page][theme];
     const tajweedColors = TAJWEED_COLORS[theme];
     const isFirstPage = pageData.page === 1;
-    const isFinalPage = pageData.page === 9;
+    const isFinalPage = pageData.page === TOTAL_PAGES;
 
     const firstVerse = pageData.verses[0]?.number ?? 1;
     const lastVerse = pageData.verses[pageData.verses.length - 1]?.number ?? 1;
@@ -147,7 +148,7 @@ export const QuranPage: React.FC<QuranPageProps> = React.memo(
 
             <div className="flex items-center gap-2.5">
               <div className="hidden sm:flex items-center gap-1.5" aria-hidden="true">
-                {Array.from({length: 9}, (_, dotIdx) => {
+                {Array.from({length: TOTAL_PAGES}, (_, dotIdx) => {
                   const pNum = dotIdx + 1;
                   const active = pNum === pageData.page;
                   return (
@@ -178,7 +179,7 @@ export const QuranPage: React.FC<QuranPageProps> = React.memo(
                 className="font-editorial text-[11px] sm:text-xs font-bold tabular-nums"
                 style={{color: palette.pageNumberColor}}
               >
-                {toArabicIndic(pageData.page)} / {toArabicIndic(9)}
+                {toArabicIndic(pageData.page)} / {toArabicIndic(TOTAL_PAGES)}
               </span>
             </div>
           </header>
@@ -314,7 +315,7 @@ export const QuranPage: React.FC<QuranPageProps> = React.memo(
             })}
           </p>
 
-          {/* Page 9 Concluding Dua — Serene Apple Editorial Mushaf Closing */}
+          {/* Final Page Concluding Dua — Serene Apple Editorial Mushaf Closing */}
           {isFinalPage && (
             <div
               id="dua-khatmah"

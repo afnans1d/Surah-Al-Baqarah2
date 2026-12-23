@@ -11,6 +11,7 @@ import {
   getPageForVerse,
   PAGE_THEMES,
   toArabicIndic,
+  TOTAL_PAGES,
 } from './data/baqarah';
 import {useOfflineAudio} from './hooks/useOfflineAudio';
 import {useOnlineStatus} from './hooks/useOnlineStatus';
@@ -126,7 +127,7 @@ export default function App() {
 
   const scrollToPage = useCallback(
     (targetPage: number, behavior: ScrollBehavior = 'smooth') => {
-      const clamped = Math.max(1, Math.min(9, targetPage));
+      const clamped = Math.max(1, Math.min(TOTAL_PAGES, targetPage));
       const container = scrollContainerRef.current;
       const el = sectionRefs.current[clamped - 1];
 
@@ -265,14 +266,14 @@ export default function App() {
   }, [stopAudio]);
 
   const scrollToDua = useCallback(() => {
-    currentPageRef.current = 9;
-    setCurrentPage(9);
+    currentPageRef.current = TOTAL_PAGES;
+    setCurrentPage(TOTAL_PAGES);
     const duaEl = document.getElementById('dua-khatmah');
     if (duaEl) {
       programmaticScrollUntilRef.current = performance.now() + 650;
       duaEl.scrollIntoView({behavior: 'smooth', block: 'center'});
     } else {
-      scrollToPage(9, 'smooth');
+      scrollToPage(TOTAL_PAGES, 'smooth');
     }
   }, [scrollToPage, setCurrentPage]);
 
@@ -365,7 +366,7 @@ export default function App() {
         scrollToPage(1);
       } else if (event.key === 'End') {
         event.preventDefault();
-        scrollToPage(9);
+        scrollToPage(TOTAL_PAGES);
       }
     };
 

@@ -1,5 +1,11 @@
 import {useCallback, useEffect, useState} from 'react';
-import {getPageForVerse, RECITERS, ReciterId, RepeatMode} from '../data/baqarah';
+import {
+  getPageForVerse,
+  RECITERS,
+  ReciterId,
+  RepeatMode,
+  TOTAL_PAGES,
+} from '../data/baqarah';
 
 export type ThemeMode = 'light' | 'dark';
 
@@ -42,12 +48,16 @@ function loadInitialState(): ReadingPreferencesState {
     if (!raw) return DEFAULT_STATE;
     const parsed = JSON.parse(raw) as Partial<ReadingPreferencesState>;
     const currentPage =
-      typeof parsed.currentPage === 'number' && parsed.currentPage >= 1 && parsed.currentPage <= 9
+      typeof parsed.currentPage === 'number' &&
+      parsed.currentPage >= 1 &&
+      parsed.currentPage <= TOTAL_PAGES
         ? Math.round(parsed.currentPage)
         : 1;
     const visitedSet = new Set<number>(
       Array.isArray(parsed.visitedPages)
-        ? parsed.visitedPages.filter((p) => typeof p === 'number' && p >= 1 && p <= 9)
+        ? parsed.visitedPages.filter(
+            (p) => typeof p === 'number' && p >= 1 && p <= TOTAL_PAGES
+          )
         : [1]
     );
     visitedSet.add(currentPage);
@@ -125,7 +135,7 @@ export function useReadingPreferences() {
   }, [state.theme]);
 
   const setCurrentPage = useCallback((page: number) => {
-    const clamped = Math.max(1, Math.min(9, page));
+    const clamped = Math.max(1, Math.min(TOTAL_PAGES, page));
     setState((prev) => {
       const hasVisited = prev.visitedPages.includes(clamped);
       if (prev.currentPage === clamped && hasVisited) {
