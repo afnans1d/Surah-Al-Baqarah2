@@ -252,6 +252,8 @@ body,
   font-family: "UthmanicHafs", "AmiriEditorial", serif;
   font-feature-settings: "liga" 1, "calt" 1, "mark" 1, "mkmk" 1;
   font-variant-ligatures: common-ligatures contextual;
+  letter-spacing: 0;
+  word-spacing: normal;
 }
 
 .font-editorial {

@@ -120,6 +120,36 @@ function isAllahLigatureLam(units: LetterUnit[], index: number): boolean {
 }
 
 const verseCache = new Map<string, TajweedSegment[]>();
+const wordVerseCache = new Map<string, TajweedSegment[]>();
+
+const WORD_RULE_PRIORITY: Record<TajweedCategory, number> = {
+  madd: 8,
+  maddArid: 7,
+  iqlab: 6,
+  ghunnah: 5,
+  ikhfa: 4,
+  qalqalah: 3,
+  maddTabii: 2,
+  // Keep silent letters (e.g. Hamzat Wasl / Lam Shamsiyyah) from tinting ordinary words
+  silent: 0,
+  base: 0,
+};
+
+/**
+ * Detects Apple WebKit (all iOS/iPadOS browsers and standalone PWAs, plus macOS Safari),
+ * where splitting an Arabic word across multiple colored <span> nodes breaks CoreText cursive shaping.
+ */
+export function isAppleWebKit(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  const ua = navigator.userAgent;
+  const isIOS =
+    /iPad|iPhone|iPod/.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isSafari =
+    /Safari/.test(ua) &&
+    !/Chrome|Chromium|CriOS|FxiOS|EdgiOS|Edg|OPR|OPiOS|Android/.test(ua);
+  return isIOS || isSafari;
+}
 
 export function analyzeVerseTajweed(verseText: string): TajweedSegment[] {
   const cached = verseCache.get(verseText);
@@ -385,6 +415,53 @@ export function analyzeVerseTajweed(verseText: string): TajweedSegment[] {
 
   verseCache.set(verseText, segments);
   return segments;
+}
+
+/**
+ * Returns whole-word Tajweed segments (never splitting inside an Arabic word)
+ * so CoreText on iPhone/iPad/Safari keeps every word 100% connected with intact ligatures and diacritics.
+ */
+export function analyzeVerseTajweedWords(verseText: string): TajweedSegment[] {
+  const cached = wordVerseCache.get(verseText);
+  if (cached) return cached;
+
+  const letterSegments = analyzeVerseTajweed(verseText);
+  const charRules: TajweedCategory[] = [];
+  for (const seg of letterSegments) {
+    for (let i = 0; i < seg.text.length; i++) {
+      charRules.push(seg.rule);
+    }
+  }
+
+  const words = verseText.split(' ');
+  const wordSegments: TajweedSegment[] = [];
+  let cursor = 0;
+
+  for (let wIdx = 0; wIdx < words.length; wIdx++) {
+    const word = words[wIdx];
+    let bestRule: TajweedCategory = 'base';
+    let bestPriority = 0;
+
+    for (let i = 0; i < word.length; i++) {
+      const rule = charRules[cursor + i] ?? 'base';
+      const priority = WORD_RULE_PRIORITY[rule];
+      if (priority > bestPriority) {
+        bestPriority = priority;
+        bestRule = rule;
+      }
+    }
+
+    cursor += word.length;
+    wordSegments.push({text: word, rule: bestRule});
+
+    if (wIdx < words.length - 1) {
+      cursor += 1; // space separator
+      wordSegments.push({text: ' ', rule: 'base'});
+    }
+  }
+
+  wordVerseCache.set(verseText, wordSegments);
+  return wordSegments;
 }
 
 export const TAJWEED_COLORS: Record<

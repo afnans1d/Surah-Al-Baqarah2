@@ -10,7 +10,12 @@ import {
   TOTAL_PAGES,
 } from '../data/baqarah';
 import {ThemeMode} from '../hooks/useReadingPreferences';
-import {analyzeVerseTajweed, TAJWEED_COLORS} from '../utils/tajweed';
+import {
+  analyzeVerseTajweed,
+  analyzeVerseTajweedWords,
+  isAppleWebKit,
+  TAJWEED_COLORS,
+} from '../utils/tajweed';
 import {AyahRosette, DuaFloralDivider} from './FloralOrnaments';
 
 interface QuranPageProps {
@@ -65,6 +70,7 @@ export const QuranPage: React.FC<QuranPageProps> = React.memo(
 
     const firstVerse = pageData.verses[0]?.number ?? 1;
     const lastVerse = pageData.verses[pageData.verses.length - 1]?.number ?? 1;
+    const useWordLevelTajweed = useMemo(() => isAppleWebKit(), []);
 
     const renderedVerses = useMemo(() => {
       return pageData.verses.map((verse, idx) => {
@@ -73,10 +79,12 @@ export const QuranPage: React.FC<QuranPageProps> = React.memo(
           verse,
           idx,
           baseColor,
-          segments: analyzeVerseTajweed(verse.text),
+          segments: useWordLevelTajweed
+            ? analyzeVerseTajweedWords(verse.text)
+            : analyzeVerseTajweed(verse.text),
         };
       });
-    }, [pageData.verses, palette.verseColors]);
+    }, [pageData.verses, palette.verseColors, useWordLevelTajweed]);
 
     return (
       <section
@@ -285,19 +293,23 @@ export const QuranPage: React.FC<QuranPageProps> = React.memo(
                     }
                   >
                     {tajweedEnabled ? (
-                      segments.map((seg, sIdx) => (
-                        <span
-                          key={sIdx}
-                          style={{
-                            color:
-                              seg.rule === 'base'
-                                ? baseColor
-                                : tajweedColors[seg.rule],
-                          }}
-                        >
-                          {seg.text}
-                        </span>
-                      ))
+                      segments.map((seg, sIdx) =>
+                        seg.text === ' ' ? (
+                          ' '
+                        ) : (
+                          <span
+                            key={sIdx}
+                            style={{
+                              color:
+                                seg.rule === 'base'
+                                  ? baseColor
+                                  : tajweedColors[seg.rule],
+                            }}
+                          >
+                            {seg.text}
+                          </span>
+                        )
+                      )
                     ) : (
                       <span style={{color: baseColor}}>{verse.text}</span>
                     )}
