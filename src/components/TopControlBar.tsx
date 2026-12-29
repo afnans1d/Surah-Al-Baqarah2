@@ -170,7 +170,7 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
               </span>
             </button>
 
-            {/* Tablet & Desktop (md+): 6-Color Scrubber + Dua */}
+            {/* Tablet & Desktop (md+): 5-Color Scrubber + Dua */}
             <div className="hidden md:flex items-center gap-1 shrink-0">
               <button
                 type="button"
@@ -187,7 +187,7 @@ export const TopControlBar: React.FC<TopControlBarProps> = ({
               <div
                 className="ios-liquid-pill flex items-center gap-0.5 px-1.5 h-8 rounded-full shrink-0"
                 role="tablist"
-                aria-label="الصفحات الست"
+                aria-label="الصفحات الخمس"
               >
                 {Array.from({length: TOTAL_PAGES}, (_, idx) => {
                   const pageNum = idx + 1;

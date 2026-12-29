@@ -250,7 +250,7 @@ export const RECITERS: ReciterInfo[] = [
 ];
 
 export const PAGE_THEMES: Record<number, PageTheme> = {
-  // 1: Rose Pink — Dreamy Pastel Rose Glow (Verses 1–66)
+  // 1: Rose Pink — Dreamy Pastel Rose Glow (Verses 1–74)
   1: {
     page: 1,
     light: {
@@ -337,7 +337,7 @@ export const PAGE_THEMES: Record<number, PageTheme> = {
     },
   },
 
-  // 2: Sky Blue-Cyan — Soft Blue-Cyan Backdrop (Verses 67–121)
+  // 2: Sky Blue-Cyan — Soft Blue-Cyan Backdrop (Verses 75–141)
   2: {
     page: 2,
     light: {
@@ -424,7 +424,7 @@ export const PAGE_THEMES: Record<number, PageTheme> = {
     },
   },
 
-  // 3: Warm Peach & Amber Gold — Warm Peach to Cream (Verses 122–176)
+  // 3: Warm Peach & Amber Gold — Warm Peach to Cream (Verses 142–195)
   3: {
     page: 3,
     light: {
@@ -511,7 +511,7 @@ export const PAGE_THEMES: Record<number, PageTheme> = {
     },
   },
 
-  // 4: Emerald Spring Green — Soft Spring Green (Verses 177–218)
+  // 4: Emerald Spring Green — Soft Spring Green (Verses 196–242)
   4: {
     page: 4,
     light: {
@@ -598,96 +598,9 @@ export const PAGE_THEMES: Record<number, PageTheme> = {
     },
   },
 
-  // 5: Crimson Ruby Red — Dreamy Crimson Rose (Verses 219–252)
+  // 5: Royal Lavender Violet — Dreamy Lavender Violet (Verses 243–286 + Khatmah Dua)
   5: {
     page: 5,
-    light: {
-      accentPrimary: '#D12C4A',
-      accentSecondary: '#F15942',
-      accentOnFill: '#FFFFFF',
-      bgImage: '/assets/aistudio/Dreamy_Crimson_Rose_Gradient_5067f08b.png',
-      bgImageFilter: 'brightness(1.30) saturate(0.66) contrast(0.88)',
-      bgOverlay:
-        'linear-gradient(180deg, rgba(255, 243, 245, 0.66) 0%, rgba(255, 247, 248, 0.62) 100%)',
-      pageBackground: '#FFF0F2',
-      cardSurface: '#FFF6F5',
-      cardBorder: 'rgba(209, 44, 74, 0.24)',
-      cardTopWash:
-        'radial-gradient(85% 110% at 85% 0%, rgba(209, 44, 74, 0.28) 0%, transparent 74%), radial-gradient(85% 110% at 15% 100%, rgba(241, 89, 66, 0.22) 0%, transparent 74%)',
-      ambientGlow: 'rgba(209, 44, 74, 0.30)',
-      pageNumberColor: '#881327',
-      verseColors: ['#0C0D12'],
-      medallionFill: 'rgba(254, 226, 232, 0.84)',
-      medallionStroke: '#D12C4A',
-      medallionText: '#7F1224',
-      medallionAltFill: 'rgba(255, 237, 235, 0.86)',
-      medallionAltStroke: '#F15942',
-      medallionAltText: '#8A2116',
-      selectionBg: 'rgba(209, 44, 74, 0.22)',
-      bookmarkBg: 'rgba(241, 89, 66, 0.18)',
-      selectionUnderline: 'rgba(184, 29, 58, 0.58)',
-      selectionAccent: '#B81D3A',
-      selectionText: '#7F1224',
-      selectionGlow: 'rgba(209, 44, 74, 0.32)',
-      barSurface: 'rgba(255, 255, 255, 0.26)',
-      barSolidSurface: '#FFFFFF',
-      barBorder: 'rgba(255, 255, 255, 0.78)',
-      barText: '#141416',
-      barMutedText: 'rgba(20, 20, 24, 0.72)',
-      barControlBg: 'rgba(255, 255, 255, 0.34)',
-      ornamentPrimary: '#D12C4A',
-      ornamentSecondary: '#F15942',
-      ornamentAccent: '#9F1239',
-      duaHeadingColor: '#7F1224',
-      duaTextColor: '#141416',
-      duaDividerColor: '#D12C4A',
-    },
-    dark: {
-      accentPrimary: '#FF6B81',
-      accentSecondary: '#E11D48',
-      accentOnFill: '#26050B',
-      bgImage: '/assets/aistudio/Dreamy_Crimson_Rose_Gradient_5067f08b.png',
-      bgImageFilter: 'brightness(0.54) saturate(1.08) contrast(1.05)',
-      bgOverlay:
-        'linear-gradient(180deg, rgba(22, 4, 8, 0.48) 0%, rgba(16, 3, 6, 0.56) 100%)',
-      pageBackground: '#1D060A',
-      cardSurface: '#14090B',
-      cardBorder: 'rgba(255, 107, 129, 0.24)',
-      cardTopWash:
-        'radial-gradient(85% 110% at 85% 0%, rgba(255, 107, 129, 0.22) 0%, transparent 74%), radial-gradient(85% 110% at 15% 100%, rgba(225, 29, 72, 0.18) 0%, transparent 74%)',
-      ambientGlow: 'rgba(255, 107, 129, 0.26)',
-      pageNumberColor: '#FFA3B1',
-      verseColors: ['#F8F8FA'],
-      medallionFill: 'rgba(54, 14, 22, 0.74)',
-      medallionStroke: '#FF6B81',
-      medallionText: '#FFE2E7',
-      medallionAltFill: 'rgba(38, 10, 16, 0.74)',
-      medallionAltStroke: '#E11D48',
-      medallionAltText: '#FFC2CC',
-      selectionBg: 'rgba(255, 107, 129, 0.24)',
-      bookmarkBg: 'rgba(225, 29, 72, 0.18)',
-      selectionUnderline: 'rgba(255, 107, 129, 0.58)',
-      selectionAccent: '#FF6B81',
-      selectionText: '#FFD1D9',
-      selectionGlow: 'rgba(255, 107, 129, 0.40)',
-      barSurface: 'rgba(24, 18, 19, 0.42)',
-      barSolidSurface: '#1C1C1E',
-      barBorder: 'rgba(255, 255, 255, 0.34)',
-      barText: '#F8F8FA',
-      barMutedText: 'rgba(235, 235, 245, 0.74)',
-      barControlBg: 'rgba(255, 255, 255, 0.12)',
-      ornamentPrimary: '#FF6B81',
-      ornamentSecondary: '#E11D48',
-      ornamentAccent: '#FFA3B1',
-      duaHeadingColor: '#FFA3B1',
-      duaTextColor: '#F8F8FA',
-      duaDividerColor: '#FF6B81',
-    },
-  },
-
-  // 6: Royal Lavender Violet — Dreamy Lavender Violet (Verses 253–286 + Khatmah Dua)
-  6: {
-    page: 6,
     light: {
       accentPrimary: '#7C3AED',
       accentSecondary: '#A78BFA',

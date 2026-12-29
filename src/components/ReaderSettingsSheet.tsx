@@ -282,7 +282,7 @@ export const ReaderSettingsSheet: React.FC<ReaderSettingsSheetProps> = ({
                 />
               </div>
 
-              {/* Section 3: 6-Page Index & Quick Verse Jump */}
+              {/* Section 3: 5-Page Index & Quick Verse Jump */}
               <div className="ios-liquid-tile rounded-[20px] overflow-hidden p-3.5">
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-editorial text-[13px] font-bold">
@@ -322,7 +322,9 @@ export const ReaderSettingsSheet: React.FC<ReaderSettingsSheetProps> = ({
                             ? `0 0 0 1.5px ${pTheme.accentPrimary}`
                             : undefined,
                         }}
-                        className="relative rounded-[14px] p-2.5 text-start border border-black/[0.05] dark:border-white/[0.08] active:scale-[0.96] transition-all cursor-pointer overflow-hidden"
+                        className={`relative rounded-[14px] p-2.5 text-start border border-black/[0.05] dark:border-white/[0.08] active:scale-[0.96] transition-all cursor-pointer overflow-hidden ${
+                          p.page === 5 ? 'col-span-2' : ''
+                        }`}
                       >
                         <div
                           className="h-1.5 w-full rounded-full mb-2 opacity-90"
